@@ -3,6 +3,10 @@ const http = require('http');
 const { Server } = require('socket.io');
 const cors = require('cors');
 require('dotenv').config();
+const connectDB = require('./config/db');
+
+// Connect to database
+connectDB();
 
 const roomRoutes = require('./routes/roomRoutes');
 const registerHandlers = require('./socket/handlers');
