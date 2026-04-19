@@ -13,11 +13,26 @@ export default function Home() {
 
     if (mode === 'create') {
       try {
-        const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'http://localhost:10000';
-        const res = await fetch(`${SERVER_URL}/api/rooms`, { method: 'POST' });
+        const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'https://mwp-duo.onrender.com';
+        const res = await fetch(`${SERVER_URL}/create-room`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            nickname: nickname
+          })
+        });
+
+        if (!res.ok) {
+          const errorData = await res.json().catch(() => ({}));
+          throw new Error(errorData.error || `HTTP error! status: ${res.status}`);
+        }
+
         const data = await res.json();
         navigate(`/room/${data.roomCode}`, { state: { nickname } });
       } catch (err) {
+        console.error('Error creating room:', err);
         alert('Failed to create room: ' + err.message);
       }
     } else {
